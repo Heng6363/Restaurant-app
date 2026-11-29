@@ -44,10 +44,7 @@ export async function updateSession(request: NextRequest) {
     url.search = "";
     return NextResponse.redirect(url);
   }
-  if (user && path === "/login") {
-    const url = request.nextUrl.clone();
-    url.pathname = "/dashboard";
-    return NextResponse.redirect(url);
-  }
+  // ចំណាំ: មិនផ្ញើអ្នកដែលមាន session ពី /login ទៅ /dashboard ទៀតទេ
+  // ព្រោះបើ Cookie ចាស់ធ្វើឱ្យ /dashboard ផ្ញើត្រឡប់មក /login វានឹងវិលជុំមិនចប់
   return response;
 }
